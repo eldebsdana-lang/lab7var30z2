@@ -1,0 +1,1967 @@
+/* =========================================================
+   MYEL — вёрстка по макету Figma «MYEL» (вариант 30)
+   Все размеры и отступы взяты из файла MYEL.fig (ширина 1440px).
+   Шрифт Roboto Regular, фон #f1f1f1, полоса #d8bf95,
+   серый текст #9b9b9b, неактивный язык #c4c4c4, плашки #e5e5e5.
+   ========================================================= */
+:root {  /* переменные: цвета, отступ, шрифт */
+  --bg: #f1f1f1;  /* переменная --bg */
+  --bar: #d8bf95;  /* переменная --bar */
+  --text: #000;  /* переменная --text */
+  --muted: #9b9b9b;  /* переменная --muted */
+  --light: #c4c4c4;  /* переменная --light */
+  --soft: #e5e5e5;  /* переменная --soft */
+  --white: #fff;  /* переменная --white */
+  --pad: 64px;  /* переменная --pad */
+  --font: "Roboto", Arial, sans-serif;  /* переменная --font */
+}
+
+/* ---------- Сброс и база ---------- */
+*,
+*::before,
+*::after {  /* все элементы */
+  box-sizing: border-box;  /* размер включает рамку и отступы */
+}
+
+html {  /* вся страница */
+  scroll-behavior: smooth;  /* плавная прокрутка */
+}
+
+body {  /* тело страницы */
+  margin: 0;  /* внешние отступы */
+  background: var(--bg);  /* фон */
+  color: var(--text);  /* цвет текста */
+  font-family: var(--font);  /* семейство шрифта */
+  font-weight: 400;  /* насыщенность шрифта */
+  font-size: 16px;  /* размер шрифта */
+  line-height: 1.25;  /* высота строки */
+}
+
+img {  /* картинки */
+  display: block;  /* тип отображения */
+  max-width: 100%;  /* максимальная ширина */
+  height: auto;  /* высота */
+}
+
+a {  /* ссылки */
+  color: inherit;  /* цвет текста */
+  text-decoration: none;  /* подчёркивание */
+}
+
+a:hover {  /* ссылки — при наведении */
+  opacity: .7;  /* прозрачность */
+}
+
+button,
+input,
+select,
+textarea {  /* кнопки */
+  font: inherit;  /* шрифт как у родителя */
+  color: inherit;  /* цвет текста */
+}
+
+button {  /* кнопки */
+  cursor: pointer;  /* вид курсора */
+  background: none;  /* фон */
+  border: 0;  /* рамка */
+  padding: 0;  /* внутренние отступы */
+}
+
+ul,
+ol {  /* элементы ul, ol */
+  margin: 0;  /* внешние отступы */
+  padding: 0;  /* внутренние отступы */
+  list-style: none;  /* убрать маркеры списка */
+}
+
+h1,
+h2,
+h3,
+p {  /* элементы h1, h2, h3, p */
+  margin: 0;  /* внешние отступы */
+  font-weight: 400;  /* насыщенность шрифта */
+}
+
+.sprite {  /* спрайт иконок */
+  display: none;  /* скрыть элемент */
+}
+
+svg {  /* SVG-иконки */
+  fill: currentColor;  /* цвет заливки SVG */
+}
+
+.visually-hidden {  /* скрытый текст для экранных читалок */
+  position: absolute;  /* абсолютное позиционирование */
+  width: 1px;  /* ширина */
+  height: 1px;  /* высота */
+  margin: -1px;  /* внешние отступы */
+  padding: 0;  /* внутренние отступы */
+  overflow: hidden;  /* обрезка содержимого */
+  clip-path: inset(50%);  /* обрезка */
+  white-space: nowrap;  /* перенос строк */
+  border: 0;  /* рамка */
+}
+
+/* ---------- Полоса сверху: 1440×40, текст 14/17.5 на y 11 ---------- */
+.topbar {  /* полоса с бесплатной доставкой */
+  height: 40px;  /* высота */
+  padding: 11px 16px 0;  /* внутренние отступы */
+  background: var(--bar);  /* фон */
+  text-align: center;  /* выравнивание текста */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+}
+
+/* ---------- Шапка: 1440×88, пункты меню на y 75 ---------- */
+.header {  /* шапка сайта */
+  position: sticky;  /* прилипает при прокрутке */
+  top: 0;  /* отступ сверху */
+  z-index: 20;  /* слой поверх других */
+  background: var(--bg);  /* фон */
+}
+
+.header__inner {  /* внутренний контейнер шапки */
+  position: relative;  /* точка отсчёта для дочерних */
+  height: 88px;  /* высота */
+}
+
+.header__nav {  /* группы ссылок шапки */
+  display: contents;  /* контейнер не создаёт блок */
+}
+
+.header__link,
+.header__lang {  /* переключатель языка в шапке */
+  position: absolute;  /* абсолютное позиционирование */
+  top: 35px;  /* отступ сверху */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+.header__shop {  /* выпадающее меню «Shop by» */
+  position: absolute;  /* абсолютное позиционирование */
+  top: 35px;  /* отступ сверху */
+  left: 30px;  /* отступ слева */
+}
+
+.header__shop .header__link {  /* пункт меню шапки */
+  position: static;  /* способ позиционирования */
+  display: block;  /* тип отображения */
+}
+
+.header__collections {  /* ссылка на коллекции */
+  left: 350px;  /* отступ слева */
+}
+
+.logo {  /* логотип MYEL — ссылка на главную */
+  position: absolute;  /* абсолютное позиционирование */
+  top: 25px;  /* отступ сверху */
+  left: calc(50% - 70px);  /* отступ слева */
+}
+
+.logo:hover {  /* логотип MYEL — ссылка на главную — при наведении */
+  opacity: 1;  /* прозрачность */
+}
+
+.logo__svg {  /* векторный логотип из макета */
+  display: block;  /* тип отображения */
+  width: 140px;  /* ширина */
+  height: 38px;  /* высота */
+}
+
+.header__about {  /* ссылка «О нас» */
+  left: calc(50% + 185px);  /* отступ слева */
+}
+
+.header__login {  /* ссылка на вход в аккаунт */
+  left: calc(100% - 236px);  /* отступ слева */
+}
+
+.header__lang {  /* переключатель языка в шапке */
+  left: calc(100% - 166px);  /* отступ слева */
+  text-transform: none;  /* регистр букв */
+}
+
+.header__cart {  /* счётчик товаров в корзине */
+  position: absolute;  /* абсолютное позиционирование */
+  top: 39px;  /* отступ сверху */
+  left: calc(100% - 50px);  /* отступ слева */
+  width: 20px;  /* ширина */
+  text-align: center;  /* выравнивание текста */
+  font-size: 12px;  /* размер шрифта */
+  line-height: 13.8px;  /* высота строки */
+}
+
+.header__burger {  /* кнопка-бургер (видна на телефоне) */
+  display: none;  /* скрыть элемент */
+}
+
+.header__link.is-active {  /* активное состояние */
+  text-decoration: underline;  /* подчёркивание */
+  text-underline-offset: 4px;  /* отступ подчёркивания */
+}
+/* переключатель языка Fr | En */
+.lang {  /* переключатель языка Fr | En */
+  display: flex;  /* flex-контейнер */
+  align-items: flex-start;  /* выравнивание по поперечной оси */
+}
+
+.lang__btn {  /* кнопка выбора языка */
+  color: var(--light);  /* цвет текста */
+  line-height: inherit;  /* высота строки */
+}
+
+.lang__btn.is-active {  /* активное состояние */
+  color: var(--text);  /* цвет текста */
+}
+
+.lang__sep {  /* разделитель между языками */
+  margin: 0 5px;  /* внешние отступы */
+}
+/* выпадающее меню «Shop by» */
+.dropdown {  /* выпадающее меню */
+  position: relative;  /* точка отсчёта для дочерних */
+}
+
+.dropdown__menu {  /* список выпадающего меню */
+  position: absolute;  /* абсолютное позиционирование */
+  left: -16px;  /* отступ слева */
+  top: calc(100% + 18px);  /* отступ сверху */
+  min-width: 200px;  /* минимальная ширина */
+  padding: 12px 16px;  /* внутренние отступы */
+  background: var(--white);  /* фон */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);  /* тень */
+  display: none;  /* скрыть элемент */
+  text-transform: none;  /* регистр букв */
+}
+
+.dropdown.is-open .dropdown__menu {  /* список выпадающего меню */
+  display: block;  /* тип отображения */
+}
+
+.dropdown__menu a {  /* список выпадающего меню */
+  display: block;  /* тип отображения */
+  padding: 6px 0;  /* внутренние отступы */
+  font-size: 14px;  /* размер шрифта */
+}
+
+/* ---------- Первый экран: три фото 480×624 ---------- */
+.hero {  /* первый экран из трёх фото */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+}
+
+.hero__item {  /* фото-ссылка первого экрана */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: block;  /* тип отображения */
+  overflow: hidden;  /* обрезка содержимого */
+}
+
+.hero__item:hover {  /* фото-ссылка первого экрана — при наведении */
+  opacity: 1;  /* прозрачность */
+}
+
+.hero__item img {  /* фото-ссылка первого экрана */
+  width: 100%;  /* ширина */
+  aspect-ratio: 480 / 624;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+  transition: transform .6s;  /* плавная анимация */
+}
+
+.hero__item:hover img {  /* фото-ссылка первого экрана — при наведении */
+  transform: scale(1.03);  /* трансформация */
+}
+
+.hero__label {  /* подпись на фото */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 30px;  /* отступ слева */
+  bottom: 30.5px;  /* отступ снизу */
+  color: var(--white);  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+.hero__all {  /* ссылка «Shop all» на каталог */
+  position: absolute;  /* абсолютное позиционирование */
+  left: calc(100% - 153px);  /* отступ слева */
+  bottom: 105.5px;  /* отступ снизу */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 22.5px;  /* высота строки */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+/* ---------- Интро: заголовок 64/64 на y 871 ---------- */
+.intro {  /* блок с описанием бренда */
+  position: relative;  /* точка отсчёта для дочерних */
+  padding: 119px var(--pad) 0;  /* внутренние отступы */
+}
+
+.intro__title {  /* главный заголовок страницы */
+  max-width: 892px;  /* максимальная ширина */
+  font-size: 64px;  /* размер шрифта */
+  line-height: 64px;  /* высота строки */
+}
+
+.intro__sub {  /* подзаголовок */
+  margin-top: 31px;  /* внешний отступ сверху */
+  font-size: 20px;  /* размер шрифта */
+  line-height: 25px;  /* высота строки */
+}
+
+.intro__link {  /* ссылка в каталог */
+  position: absolute;  /* абсолютное позиционирование */
+  top: 129px;  /* отступ сверху */
+  left: calc(100% - 170px);  /* отступ слева */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 22.5px;  /* высота строки */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+/* ---------- Заголовки секций и стрелки ---------- */
+.section-title {  /* заголовок секции */
+  padding: 0 var(--pad);  /* внутренние отступы */
+  font-size: 24px;  /* размер шрифта */
+  line-height: 30px;  /* высота строки */
+}
+
+.section-title--caps {  /* заголовок секции (вариант caps) */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+.arrows {  /* стрелки карусели */
+  position: absolute;  /* абсолютное позиционирование */
+  right: var(--pad);  /* отступ справа */
+  display: flex;  /* flex-контейнер */
+  gap: 2px;  /* промежуток между элементами */
+}
+
+.arrows button {  /* стрелки карусели */
+  display: flex;  /* flex-контейнер */
+}
+
+.arrows button:disabled {  /* стрелки карусели — неактивное */
+  opacity: .3;  /* прозрачность */
+  cursor: default;  /* вид курсора */
+}
+
+.arrow {  /* иконка стрелки */
+  display: block;  /* тип отображения */
+  width: 18px;  /* ширина */
+  height: 10px;  /* высота */
+}
+
+.arrow--left {  /* иконка стрелки (вариант left) */
+  transform: scaleX(-1);  /* трансформация */
+}
+
+/* ---------- Карусель (ширина 1312, 3 карточки 421.33, промежуток 24) ---------- */
+.carousel {  /* лента карусели (прокручивается) */
+  display: grid;  /* сетка (grid) */
+  grid-auto-flow: column;  /* порядок заполнения сетки */
+  grid-auto-columns: calc((100% - 48px) / 3);  /* ширина автоколонок */
+  gap: 24px;  /* промежуток между элементами */
+  margin: 0 var(--pad);  /* внешние отступы */
+  overflow-x: auto;  /* прокрутка по горизонтали */
+  overflow-y: hidden;  /* обрезка по вертикали */
+  scroll-snap-type: x mandatory;  /* прилипание при прокрутке */
+  scroll-behavior: smooth;  /* плавная прокрутка */
+  scrollbar-width: none;  /* скрыть полосу прокрутки */
+}
+
+.carousel > * {  /* лента карусели (прокручивается) */
+  scroll-snap-align: start;  /* точка прилипания */
+}
+
+/* ---------- Новинки: заголовок на y 1336, карточки на y 1366 ---------- */
+.arrivals {  /* секция «Новинки» с каруселью */
+  position: relative;  /* точка отсчёта для дочерних */
+  padding: 153px 0 70px;  /* внутренние отступы */
+}
+
+.arrivals .arrows {  /* стрелки карусели */
+  top: 163px;  /* отступ сверху */
+}
+
+.card {  /* карточка товара */
+  position: relative;  /* точка отсчёта для дочерних */
+  height: 588px;  /* высота */
+}
+
+.card__img {  /* фото товара (ссылка) */
+  position: absolute;  /* абсолютное позиционирование */
+  display: block;  /* тип отображения */
+}
+
+.card__img:hover {  /* фото товара (ссылка) — при наведении */
+  opacity: 1;  /* прозрачность */
+}
+
+.card__img img {  /* фото товара (ссылка) */
+  width: 100%;  /* ширина */
+}
+
+.card--1 .card__img {  /* фото товара (ссылка) */
+  left: 0;  /* отступ слева */
+  top: 132px;  /* отступ сверху */
+  width: 75.95%;  /* ширина */
+}
+
+.card--2 .card__img {  /* фото товара (ссылка) */
+  left: -4.31%;  /* отступ слева */
+  top: 64px;  /* отступ сверху */
+  width: 91.8%;  /* ширина */
+}
+
+.card--3 .card__img {  /* фото товара (ссылка) */
+  left: -4.91%;  /* отступ слева */
+  top: 124px;  /* отступ сверху */
+  width: 82.36%;  /* ширина */
+}
+
+.card--4 .card__img {  /* фото товара (ссылка) */
+  left: -4.98%;  /* отступ слева */
+  top: -27px;  /* отступ сверху */
+  width: 109.89%;  /* ширина */
+}
+
+.card__name {  /* название товара */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 22px;  /* отступ слева */
+  top: 60px;  /* отступ сверху */
+  max-width: 340px;  /* максимальная ширина */
+  font-size: 16px;  /* размер шрифта */
+  line-height: 21.6px;  /* высота строки */
+}
+
+.card__name--lg {  /* название товара (вариант lg) */
+  max-width: 316px;  /* максимальная ширина */
+  font-size: 18px;  /* размер шрифта */
+}
+
+.card__name--sm {  /* название товара (вариант sm) */
+  max-width: 360px;  /* максимальная ширина */
+  font-size: 15px;  /* размер шрифта */
+}
+
+.card__price,
+.card__more {  /* ссылка «Shop now» */
+  position: absolute;  /* абсолютное позиционирование */
+  top: 548px;  /* отступ сверху */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+}
+
+.card__price {  /* цена товара */
+  left: 22px;  /* отступ слева */
+}
+
+.card__more {  /* ссылка «Shop now» */
+  left: calc(100% - 86.33px);  /* отступ слева */
+}
+
+/* ---------- Половинки 720×936: Bonne Mine, книги, Fairmined ---------- */
+.split {  /* блок из двух половин 720×936 */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  margin-top: 90px;  /* внешний отступ сверху */
+}
+
+.split__half {  /* половина блока */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: block;  /* тип отображения */
+}
+
+a.split__half:hover {  /* половина блока — при наведении */
+  opacity: 1;  /* прозрачность */
+}
+
+.split__img {  /* фото на половину ширины */
+  width: 100%;  /* ширина */
+  aspect-ratio: 720 / 936;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+}
+
+.split__title {  /* заголовок блока */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 50px;  /* отступ слева */
+  top: 47px;  /* отступ сверху */
+  font-size: 44px;  /* размер шрифта */
+  line-height: 60px;  /* высота строки */
+}
+
+.split__title--fair {  /* заголовок блока (вариант fair) */
+  max-width: 586px;  /* максимальная ширина */
+  font-size: 48px;  /* размер шрифта */
+}
+
+.split__link {  /* ссылка внизу блока */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 50px;  /* отступ слева */
+  top: 91.24%;  /* отступ сверху */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+}
+
+.split__tag {  /* подпись на фото */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 50px;  /* отступ слева */
+  top: 67px;  /* отступ сверху */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 22.5px;  /* высота строки */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+.split__tag--books {  /* подпись на фото (вариант books) */
+  left: 45px;  /* отступ слева */
+  top: 31px;  /* отступ сверху */
+  text-transform: none;  /* регистр букв */
+}
+
+/* ---------- Категории: заголовок на y 3093, карточки 421×548 на y 3139.7 ---------- */
+.categories {  /* секция категорий с каруселью */
+  position: relative;  /* точка отсчёта для дочерних */
+  margin-top: 20px;  /* внешний отступ сверху */
+  padding-top: 23px;  /* внутренний отступ сверху */
+}
+
+.categories .arrows {  /* стрелки карусели */
+  top: 50px;  /* отступ сверху */
+}
+
+.carousel--cats {  /* лента карусели (прокручивается) (вариант cats) */
+  margin-top: 16.7px;  /* внешний отступ сверху */
+  height: 547.72px;  /* высота */
+}
+
+.category {  /* карточка категории */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: block;  /* тип отображения */
+  overflow: hidden;  /* обрезка содержимого */
+}
+
+.category:hover {  /* карточка категории — при наведении */
+  opacity: 1;  /* прозрачность */
+}
+
+.category img {  /* карточка категории */
+  width: 100%;  /* ширина */
+  aspect-ratio: 421.33 / 547.72;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+  transition: transform .6s;  /* плавная анимация */
+}
+
+.category:hover img {  /* карточка категории — при наведении */
+  transform: scale(1.04);  /* трансформация */
+}
+
+.category--2 {  /* карточка категории (вариант 2) */
+  left: 3.65px;  /* отступ слева */
+}
+
+.category--2 img {  /* карточка категории (вариант 2) */
+  aspect-ratio: 421.33 / 542;  /* пропорции блока */
+}
+
+.category__label {  /* название категории на фото */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 20px;  /* отступ слева */
+  top: 500.3px;  /* отступ сверху */
+  color: var(--white);  /* цвет текста */
+  font-size: 33px;  /* размер шрифта */
+  line-height: 42px;  /* высота строки */
+}
+
+.category--3 .category__label {  /* название категории на фото */
+  left: 20.3px;  /* отступ слева */
+  top: 503.3px;  /* отступ сверху */
+}
+
+.dots {  /* точки-переключатели карусели (создаёт JS) */
+  display: flex;  /* flex-контейнер */
+  justify-content: center;  /* выравнивание по главной оси */
+  gap: 12px;  /* промежуток между элементами */
+  margin-top: 33.6px;  /* внешний отступ сверху */
+}
+
+.dots button {  /* точки-переключатели карусели (создаёт JS) */
+  width: 6px;  /* ширина */
+  height: 6px;  /* высота */
+  background: var(--light);  /* фон */
+}
+
+.dots button.is-active {  /* активное состояние */
+  background: var(--text);  /* фон */
+}
+
+/* ---------- Ценности: текст 43/60 на y 4880, иконки 233×233 на y 5204 ---------- */
+.values {  /* секция ценностей бренда */
+  margin-top: 90px;  /* внешний отступ сверху */
+  padding: 37px var(--pad) 0;  /* внутренние отступы */
+}
+
+.values__title {  /* заголовок секции ценностей */
+  max-width: 630px;  /* максимальная ширина */
+  font-size: 43px;  /* размер шрифта */
+  line-height: 60px;  /* высота строки */
+}
+
+.values__list {  /* нумерованный список ценностей */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+  gap: 20px;  /* промежуток между элементами */
+  margin-top: 84px;  /* внешний отступ сверху */
+}
+
+.value__icon {  /* иконка ценности */
+  width: 233px;  /* ширина */
+  margin-left: 96px;  /* внешний отступ слева */
+}
+
+.value__num {  /* номер пункта */
+  display: block;  /* тип отображения */
+  margin-top: 68px;  /* внешний отступ сверху */
+  font-size: 36px;  /* размер шрифта */
+  line-height: 45px;  /* высота строки */
+}
+
+.value--1 .value__num {  /* номер пункта */
+  font-size: 30px;  /* размер шрифта */
+}
+
+.value--2 .value__num {  /* номер пункта */
+  margin-top: 69px;  /* внешний отступ сверху */
+}
+
+.value__text {  /* текст пункта */
+  margin-top: 72px;  /* внешний отступ сверху */
+  font-size: 24px;  /* размер шрифта */
+  line-height: 30px;  /* высота строки */
+}
+
+.value--2 .value__text {  /* текст пункта */
+  max-width: 322px;  /* максимальная ширина */
+  font-size: 22px;  /* размер шрифта */
+}
+
+.value--3 .value__text {  /* текст пункта */
+  max-width: 375px;  /* максимальная ширина */
+}
+
+.values__more {  /* ссылка «Learn more» */
+  display: block;  /* тип отображения */
+  width: max-content;  /* ширина */
+  margin-top: 55px;  /* внешний отступ сверху */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 22.5px;  /* высота строки */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+.split--fair {  /* блок из двух половин 720×936 (вариант fair) */
+  margin-top: 50.5px;  /* внешний отступ сверху */
+}
+
+/* ---------- Подписка: блок 1440×547 на y 6836 ---------- */
+.newsletter {  /* блок подписки на рассылку */
+  position: relative;  /* точка отсчёта для дочерних */
+  height: 547px;  /* высота */
+  margin-top: 90px;  /* внешний отступ сверху */
+  padding: 80px var(--pad) 0;  /* внутренние отступы */
+  overflow: hidden;  /* обрезка содержимого */
+  color: var(--white);  /* цвет текста */
+}
+
+.newsletter__bg {  /* фоновая картинка блока */
+  position: absolute;  /* абсолютное позиционирование */
+  inset: 0;  /* растянуть на весь родитель */
+  width: 100%;  /* ширина */
+  height: 100%;  /* высота */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+}
+
+.newsletter__perks {  /* три преимущества магазина */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+  gap: 20px;  /* промежуток между элементами */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 27px;  /* высота строки */
+}
+
+.newsletter__perks li:nth-child(2) {  /* три преимущества магазина — отдельный элемент */
+  text-align: center;  /* выравнивание текста */
+}
+
+.newsletter__perks li:nth-child(3) {  /* три преимущества магазина — отдельный элемент */
+  text-align: right;  /* выравнивание текста */
+}
+
+.newsletter__title {  /* заголовок подписки */
+  position: relative;  /* точка отсчёта для дочерних */
+  max-width: 304px;  /* максимальная ширина */
+  margin-top: 187px;  /* внешний отступ сверху */
+  font-size: 46px;  /* размер шрифта */
+  line-height: 60px;  /* высота строки */
+}
+
+.newsletter__text {  /* текст подписки */
+  position: relative;  /* точка отсчёта для дочерних */
+  margin-top: 32px;  /* внешний отступ сверху */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 22.5px;  /* высота строки */
+}
+
+.newsletter__form {  /* форма подписки */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: flex;  /* flex-контейнер */
+  align-items: center;  /* выравнивание по поперечной оси */
+  width: 420px;  /* ширина */
+  max-width: 100%;  /* максимальная ширина */
+  height: 29.2px;  /* высота */
+  margin-top: 30.5px;  /* внешний отступ сверху */
+  border-bottom: 1px solid var(--white);  /* нижняя рамка */
+}
+
+.newsletter__form input {  /* форма подписки */
+  flex: 1;  /* гибкая ширина */
+  min-width: 0;  /* минимальная ширина */
+  height: 28px;  /* высота */
+  padding: 0;  /* внутренние отступы */
+  border: 0;  /* рамка */
+  background: transparent;  /* фон */
+  color: var(--white);  /* цвет текста */
+}
+
+.newsletter__form input:focus {  /* форма подписки — в фокусе */
+  outline: none;  /* контур фокуса */
+}
+
+.newsletter__form button {  /* форма подписки */
+  display: flex;  /* flex-контейнер */
+  margin-left: 15px;  /* внешний отступ слева */
+  color: var(--text);  /* цвет текста */
+}
+
+.newsletter__msg {  /* сообщение после отправки формы */
+  position: relative;  /* точка отсчёта для дочерних */
+  margin-top: 6px;  /* внешний отступ сверху */
+  font-size: 14px;  /* размер шрифта */
+}
+
+/* ---------- Подвал: заголовки на y 7482, колонки x 64 / 291 / 745 / 972 / 1199 ---------- */
+.footer {  /* подвал сайта */
+  padding: 99px var(--pad) 0;  /* внутренние отступы */
+}
+
+.footer__inner {  /* сетка подвала */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 227px 454px 227px 227px 1fr;  /* колонки сетки */
+  grid-template-rows: 214px auto;  /* строки сетки */
+}
+
+.footer__col--shop {  /* колонка подвала (вариант shop) */
+  grid-column: 1 / 3;  /* колонки, которые занимает элемент */
+}
+
+.footer__title {  /* заголовок колонки подвала */
+  margin-bottom: 21px;  /* внешний отступ снизу */
+  font-size: 18px;  /* размер шрифта */
+  line-height: 25px;  /* высота строки */
+}
+
+.footer__title--20 {  /* заголовок колонки подвала (вариант 20) */
+  font-size: 20px;  /* размер шрифта */
+}
+
+.footer__title--19 {  /* заголовок колонки подвала (вариант 19) */
+  font-size: 19px;  /* размер шрифта */
+}
+
+.footer__list {  /* список ссылок подвала */
+  font-size: 16px;  /* размер шрифта */
+  line-height: 20px;  /* высота строки */
+}
+
+.footer__list li + li {  /* список ссылок подвала */
+  margin-top: 10px;  /* внешний отступ сверху */
+}
+
+.footer__list--two {  /* список ссылок подвала (вариант two) */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 227px 227px;  /* колонки сетки */
+  grid-template-rows: repeat(3, 20px);  /* строки сетки */
+  grid-auto-flow: column;  /* порядок заполнения сетки */
+  row-gap: 10px;  /* промежуток между строками */
+}
+
+.footer__list--two li + li {  /* список ссылок подвала (вариант two) */
+  margin-top: 0;  /* внешний отступ сверху */
+}
+
+.footer__col--support .footer__list {  /* список ссылок подвала */
+  max-width: 135px;  /* максимальная ширина */
+}
+
+.footer__col--support li:nth-child(2) {  /* колонка подвала (вариант support) — отдельный элемент */
+  margin-top: 11px;  /* внешний отступ сверху */
+}
+
+.footer__col--support li:nth-child(3) {  /* колонка подвала (вариант support) — отдельный элемент */
+  margin-top: 9px;  /* внешний отступ сверху */
+}
+
+.fs15 {  /* шрифт 15px (как в макете) */
+  font-size: 15px;  /* размер шрифта */
+}
+
+.fs14 {  /* шрифт 14px (как в макете) */
+  font-size: 14px;  /* размер шрифта */
+}
+
+.footer__social-title {  /* заголовок «Social» */
+  font-size: 22px;  /* размер шрифта */
+  line-height: 28.8px;  /* высота строки */
+}
+
+.social {  /* иконки соцсетей */
+  display: flex;  /* flex-контейнер */
+  gap: 10px;  /* промежуток между элементами */
+  margin-top: 19.2px;  /* внешний отступ сверху */
+}
+
+.social a {  /* иконки соцсетей */
+  display: flex;  /* flex-контейнер */
+  align-items: center;  /* выравнивание по поперечной оси */
+  justify-content: center;  /* выравнивание по главной оси */
+  width: 40px;  /* ширина */
+  height: 40px;  /* высота */
+  background: var(--soft);  /* фон */
+  border: 1px solid var(--soft);  /* рамка */
+}
+
+.footer__lang {  /* переключатель языка в подвале */
+  margin-top: 35px;  /* внешний отступ сверху */
+  font-size: 16px;  /* размер шрифта */
+  line-height: 20px;  /* высота строки */
+}
+
+.footer__copy {  /* копирайт */
+  grid-column: 3 / 5;  /* колонки, которые занимает элемент */
+  margin-top: 36px;  /* внешний отступ сверху */
+  color: var(--muted);  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+}
+
+.footer__credits {  /* ссылка «Web Credits» */
+  justify-self: end;  /* выравнивание в ячейке */
+  margin-top: 34px;  /* внешний отступ сверху */
+  margin-right: 1px;  /* внешний отступ справа */
+  color: var(--muted);  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+  line-height: 17.5px;  /* высота строки */
+}
+
+/* ---------- Сетка товаров на внутренних страницах ---------- */
+.product {  /* карточка товара в сетке каталога */
+  display: flex;  /* flex-контейнер */
+  flex-direction: column;  /* направление flex */
+  padding: 22px 22px 18px;  /* внутренние отступы */
+  transition: background .3s;  /* плавная анимация */
+}
+
+.product:hover {  /* карточка товара в сетке каталога — при наведении */
+  background: #ebebeb;  /* фон */
+}
+
+.product__name {  /* название товара */
+  min-height: 44px;  /* минимальная высота */
+  max-width: 300px;  /* максимальная ширина */
+  font-size: 16px;  /* размер шрифта */
+  line-height: 21.6px;  /* высота строки */
+}
+
+.product__img {  /* фото товара */
+  display: block;  /* тип отображения */
+  margin: 20px 0;  /* внешние отступы */
+}
+
+.product__img img {  /* фото товара */
+  width: 100%;  /* ширина */
+  aspect-ratio: 420 / 440;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+}
+
+.product__foot {  /* низ карточки: цена и ссылка */
+  display: flex;  /* flex-контейнер */
+  justify-content: space-between;  /* выравнивание по главной оси */
+  margin-top: auto;  /* внешний отступ сверху */
+  font-size: 14px;  /* размер шрифта */
+}
+
+.product__add {  /* кнопка «Quick add» */
+  margin-top: 12px;  /* внешний отступ сверху */
+  padding: 10px;  /* внутренние отступы */
+  border: 1px solid var(--text);  /* рамка */
+  font-size: 13px;  /* размер шрифта */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+}
+
+.product__add:hover {  /* кнопка «Quick add» — при наведении */
+  background: var(--text);  /* фон */
+  color: var(--white);  /* цвет текста */
+}
+
+/* ---------- Внутренние страницы ---------- */
+.page {  /* основной блок внутренней страницы */
+  padding: 40px var(--pad) 100px;  /* внутренние отступы */
+  min-height: 60vh;  /* минимальная высота */
+}
+
+.page--narrow {  /* основной блок внутренней страницы (вариант narrow) */
+  max-width: 860px;  /* максимальная ширина */
+  margin: 0 auto;  /* внешние отступы */
+}
+
+.page__title {  /* заголовок страницы */
+  font-size: 48px;  /* размер шрифта */
+  line-height: 1.15;  /* высота строки */
+  margin: 16px 0 40px;  /* внешние отступы */
+}
+
+.crumbs {  /* хлебные крошки (путь по сайту) */
+  font-size: 13px;  /* размер шрифта */
+  color: var(--muted);  /* цвет текста */
+}
+
+.crumbs a:hover {  /* хлебные крошки (путь по сайту) — при наведении */
+  color: var(--text);  /* цвет текста */
+  opacity: 1;  /* прозрачность */
+}
+
+.lead {  /* вводный абзац */
+  font-size: 24px;  /* размер шрифта */
+  line-height: 1.4;  /* высота строки */
+}
+
+.btn {  /* кнопка */
+  display: inline-block;  /* тип отображения */
+  padding: 16px 40px;  /* внутренние отступы */
+  background: var(--text);  /* фон */
+  color: var(--white);  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+  text-transform: uppercase;  /* ЗАГЛАВНЫЕ буквы */
+  letter-spacing: .05em;  /* межбуквенный интервал */
+  border: 1px solid var(--text);  /* рамка */
+}
+
+.btn:hover {  /* кнопка — при наведении */
+  background: transparent;  /* фон */
+  color: var(--text);  /* цвет текста */
+  opacity: 1;  /* прозрачность */
+}
+
+.btn--ghost {  /* кнопка (вариант ghost) */
+  background: transparent;  /* фон */
+  color: var(--text);  /* цвет текста */
+}
+
+.btn--ghost:hover {  /* кнопка (вариант ghost) — при наведении */
+  background: var(--text);  /* фон */
+  color: var(--white);  /* цвет текста */
+}
+
+.input {  /* поле ввода */
+  width: 100%;  /* ширина */
+  padding: 12px 14px;  /* внутренние отступы */
+  background: var(--white);  /* фон */
+  border: 1px solid #d0d0d0;  /* рамка */
+  border-radius: 0;  /* скругление углов */
+}
+
+.input:focus {  /* поле ввода — в фокусе */
+  outline: 2px solid var(--bar);  /* контур фокуса */
+  outline-offset: 0;  /* отступ контура */
+}
+
+.input--small {  /* поле ввода (вариант small) */
+  padding: 9px 12px;  /* внутренние отступы */
+  font-size: 14px;  /* размер шрифта */
+  width: auto;  /* ширина */
+}
+
+.input--qty {  /* поле ввода (вариант qty) */
+  width: 100px;  /* ширина */
+}
+
+.input.is-invalid {  /* поле с ошибкой */
+  border-color: #b3261e;  /* цвет рамки */
+}
+
+.form {  /* форма */
+  display: grid;  /* сетка (grid) */
+  gap: 20px;  /* промежуток между элементами */
+  max-width: 720px;  /* максимальная ширина */
+}
+
+.form__row {  /* строка формы из двух полей */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  gap: 20px;  /* промежуток между элементами */
+}
+
+.field {  /* поле формы с подписью */
+  display: grid;  /* сетка (grid) */
+  gap: 6px;  /* промежуток между элементами */
+  font-size: 14px;  /* размер шрифта */
+}
+
+.field--radios {  /* группа переключателей */
+  border: 0;  /* рамка */
+  padding: 0;  /* внутренние отступы */
+  margin: 0;  /* внешние отступы */
+  gap: 10px;  /* промежуток между элементами */
+}
+
+.field--radios legend {  /* группа переключателей */
+  margin-bottom: 8px;  /* внешний отступ снизу */
+}
+
+.field--radios label {  /* группа переключателей */
+  display: flex;  /* flex-контейнер */
+  gap: 10px;  /* промежуток между элементами */
+  align-items: center;  /* выравнивание по поперечной оси */
+}
+
+.form__error {  /* место для текста ошибки */
+  min-height: 20px;  /* минимальная высота */
+  color: #b3261e;  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+}
+
+.form__ok {  /* сообщение об успехе */
+  color: #2f6b3b;  /* цвет текста */
+  font-size: 16px;  /* размер шрифта */
+}
+/* каталог */
+.shop-bar {  /* панель фильтров каталога */
+  display: flex;  /* flex-контейнер */
+  justify-content: space-between;  /* выравнивание по главной оси */
+  align-items: center;  /* выравнивание по поперечной оси */
+  flex-wrap: wrap;  /* перенос flex-элементов */
+  gap: 20px;  /* промежуток между элементами */
+}
+
+.chips {  /* кнопки-фильтры категорий */
+  display: flex;  /* flex-контейнер */
+  flex-wrap: wrap;  /* перенос flex-элементов */
+  gap: 8px;  /* промежуток между элементами */
+}
+
+.chips a {  /* кнопки-фильтры категорий */
+  display: block;  /* тип отображения */
+  padding: 8px 14px;  /* внутренние отступы */
+  border: 1px solid #cfcfcf;  /* рамка */
+  font-size: 13px;  /* размер шрифта */
+}
+
+.chips a.is-active {  /* активное состояние */
+  background: var(--text);  /* фон */
+  border-color: var(--text);  /* цвет рамки */
+  color: var(--white);  /* цвет текста */
+}
+
+.shop-bar__tools {  /* поиск и сортировка */
+  display: flex;  /* flex-контейнер */
+  gap: 10px;  /* промежуток между элементами */
+}
+
+.shop-count {  /* количество найденных товаров */
+  margin: 24px 0 8px;  /* внешние отступы */
+  font-size: 14px;  /* размер шрифта */
+  color: var(--muted);  /* цвет текста */
+}
+
+.grid {  /* сетка товаров */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+  gap: 25px;  /* промежуток между элементами */
+}
+
+.grid--4 {  /* сетка товаров (вариант 4) */
+  grid-template-columns: repeat(4, 1fr);  /* колонки сетки */
+}
+
+.grid--3 {  /* сетка товаров (вариант 3) */
+  grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+}
+
+.empty {  /* сообщение «ничего не найдено» */
+  padding: 60px 0;  /* внутренние отступы */
+  font-size: 18px;  /* размер шрифта */
+}
+/* карточка товара */
+.pdp {  /* карточка товара: фото + описание */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  gap: 64px;  /* промежуток между элементами */
+  margin-top: 30px;  /* внешний отступ сверху */
+}
+
+.pdp__gallery img {  /* фото товара */
+  width: 100%;  /* ширина */
+  aspect-ratio: 1;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+  background: var(--white);  /* фон */
+}
+
+.pdp__title {  /* название товара */
+  font-size: 40px;  /* размер шрифта */
+  line-height: 1.2;  /* высота строки */
+}
+
+.pdp__price {  /* цена */
+  margin-top: 16px;  /* внешний отступ сверху */
+  font-size: 22px;  /* размер шрифта */
+}
+
+.pdp__desc {  /* описание */
+  margin: 24px 0 32px;  /* внешние отступы */
+  font-size: 17px;  /* размер шрифта */
+  line-height: 1.6;  /* высота строки */
+  max-width: 520px;  /* максимальная ширина */
+}
+
+.pdp__form {  /* форма выбора опций и количества */
+  display: grid;  /* сетка (grid) */
+  gap: 18px;  /* промежуток между элементами */
+  max-width: 360px;  /* максимальная ширина */
+}
+
+.pdp__notes {  /* дополнительная информация */
+  margin-top: 36px;  /* внешний отступ сверху */
+  font-size: 14px;  /* размер шрифта */
+  color: #555;  /* цвет текста */
+}
+
+.pdp__notes li {  /* дополнительная информация */
+  padding: 10px 0;  /* внутренние отступы */
+  border-top: 1px solid #d8d8d8;  /* верхняя рамка */
+}
+
+.related {  /* похожие товары */
+  margin-top: 120px;  /* внешний отступ сверху */
+}
+
+.related .grid {  /* сетка товаров */
+  margin-top: 30px;  /* внешний отступ сверху */
+}
+/* коллекции */
+.collections {  /* сетка коллекций */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+  gap: 25px;  /* промежуток между элементами */
+}
+
+.collection {  /* карточка коллекции */
+  position: relative;  /* точка отсчёта для дочерних */
+  display: block;  /* тип отображения */
+  overflow: hidden;  /* обрезка содержимого */
+  color: var(--white);  /* цвет текста */
+}
+
+.collection:hover {  /* карточка коллекции — при наведении */
+  opacity: 1;  /* прозрачность */
+}
+
+.collection img {  /* карточка коллекции */
+  width: 100%;  /* ширина */
+  aspect-ratio: 3 / 4;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+  transition: transform .6s;  /* плавная анимация */
+}
+
+.collection:hover img {  /* карточка коллекции — при наведении */
+  transform: scale(1.04);  /* трансформация */
+}
+
+.collection__body {  /* текст на карточке коллекции */
+  position: absolute;  /* абсолютное позиционирование */
+  left: 0;  /* отступ слева */
+  right: 0;  /* отступ справа */
+  bottom: 0;  /* отступ снизу */
+  padding: 60px 24px 24px;  /* внутренние отступы */
+  background: linear-gradient(transparent, rgba(0, 0, 0, .55));  /* фон */
+  display: grid;  /* сетка (grid) */
+  gap: 6px;  /* промежуток между элементами */
+}
+
+.collection__title {  /* название коллекции */
+  font-size: 28px;  /* размер шрифта */
+}
+
+.collection__text {  /* описание коллекции */
+  font-size: 15px;  /* размер шрифта */
+}
+/* корзина */
+.cart-table {  /* таблица корзины */
+  width: 100%;  /* ширина */
+  border-collapse: collapse;  /* слитные границы таблицы */
+}
+
+.cart-table th {  /* таблица корзины */
+  text-align: left;  /* выравнивание текста */
+  font-weight: 400;  /* насыщенность шрифта */
+  font-size: 13px;  /* размер шрифта */
+  color: var(--muted);  /* цвет текста */
+  padding: 10px 8px;  /* внутренние отступы */
+  border-bottom: 1px solid #d0d0d0;  /* нижняя рамка */
+}
+
+.cart-table td {  /* таблица корзины */
+  padding: 16px 8px;  /* внутренние отступы */
+  border-bottom: 1px solid #d0d0d0;  /* нижняя рамка */
+  vertical-align: middle;  /* вертикальное выравнивание */
+}
+
+.cart-item {  /* товар в корзине */
+  display: flex;  /* flex-контейнер */
+  align-items: center;  /* выравнивание по поперечной оси */
+  gap: 16px;  /* промежуток между элементами */
+}
+
+.cart-item img {  /* товар в корзине */
+  width: 80px;  /* ширина */
+  height: 80px;  /* высота */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+}
+
+.cart-item small {  /* товар в корзине */
+  display: block;  /* тип отображения */
+  color: var(--muted);  /* цвет текста */
+}
+
+.qty {  /* счётчик количества */
+  display: inline-flex;  /* тип отображения */
+  align-items: center;  /* выравнивание по поперечной оси */
+  border: 1px solid #cfcfcf;  /* рамка */
+}
+
+.qty button {  /* счётчик количества */
+  width: 32px;  /* ширина */
+  height: 32px;  /* высота */
+}
+
+.qty span {  /* счётчик количества */
+  min-width: 28px;  /* минимальная ширина */
+  text-align: center;  /* выравнивание текста */
+}
+
+.cart-remove {  /* ссылка «удалить» */
+  text-decoration: underline;  /* подчёркивание */
+  font-size: 13px;  /* размер шрифта */
+  color: #555;  /* цвет текста */
+}
+
+.cart-summary {  /* итоговая сумма */
+  margin: 30px 0 0 auto;  /* внешние отступы */
+  max-width: 360px;  /* максимальная ширина */
+  display: grid;  /* сетка (grid) */
+  gap: 10px;  /* промежуток между элементами */
+}
+
+.cart-summary p {  /* итоговая сумма */
+  display: flex;  /* flex-контейнер */
+  justify-content: space-between;  /* выравнивание по главной оси */
+}
+
+.cart-summary .total {  /* итоговая сумма */
+  font-size: 20px;  /* размер шрифта */
+  border-top: 1px solid #d0d0d0;  /* верхняя рамка */
+  padding-top: 10px;  /* внутренний отступ сверху */
+}
+
+.checkout {  /* оформление заказа */
+  margin-top: 70px;  /* внешний отступ сверху */
+}
+
+.checkout__title {  /* заголовок шага оформления */
+  font-size: 28px;  /* размер шрифта */
+  margin: 40px 0 24px;  /* внешние отступы */
+}
+/* аккаунт */
+.tabs {  /* вкладки Вход / Регистрация */
+  display: flex;  /* flex-контейнер */
+  gap: 30px;  /* промежуток между элементами */
+  margin-bottom: 30px;  /* внешний отступ снизу */
+  border-bottom: 1px solid #d0d0d0;  /* нижняя рамка */
+}
+
+.tabs__btn {  /* кнопка вкладки */
+  padding: 10px 0;  /* внутренние отступы */
+  color: var(--muted);  /* цвет текста */
+  border-bottom: 2px solid transparent;  /* нижняя рамка */
+  margin-bottom: -1px;  /* внешний отступ снизу */
+}
+
+.tabs__btn.is-active {  /* активное состояние */
+  color: var(--text);  /* цвет текста */
+  border-color: var(--text);  /* цвет рамки */
+}
+
+.order {  /* заказ в истории */
+  padding: 16px 0;  /* внутренние отступы */
+  border-bottom: 1px solid #d0d0d0;  /* нижняя рамка */
+  font-size: 15px;  /* размер шрифта */
+}
+
+.order small {  /* заказ в истории */
+  color: var(--muted);  /* цвет текста */
+}
+
+.account .btn {  /* кнопка */
+  margin-top: 30px;  /* внешний отступ сверху */
+}
+/* о нас, поддержка, контакты */
+.about {  /* блок «о нас»: фото + текст */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  gap: 64px;  /* промежуток между элементами */
+  align-items: center;  /* выравнивание по поперечной оси */
+  margin-bottom: 100px;  /* внешний отступ снизу */
+}
+
+.about img {  /* блок «о нас»: фото + текст */
+  width: 100%;  /* ширина */
+  aspect-ratio: 4 / 5;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+}
+
+.about--reverse img {  /* блок «о нас»: фото + текст (вариант reverse) */
+  order: 2;  /* порядок элемента */
+}
+
+.about__text p + p {  /* текст блока */
+  margin-top: 18px;  /* внешний отступ сверху */
+}
+
+.about__text p {  /* текст блока */
+  font-size: 17px;  /* размер шрифта */
+  line-height: 1.6;  /* высота строки */
+}
+
+.about__text .lead {  /* вводный абзац */
+  font-size: 26px;  /* размер шрифта */
+  line-height: 1.4;  /* высота строки */
+}
+
+.about__title {  /* заголовок блока */
+  font-size: 34px;  /* размер шрифта */
+  line-height: 1.2;  /* высота строки */
+  margin-bottom: 24px;  /* внешний отступ снизу */
+}
+
+.ticks {  /* список с тире */
+  margin-top: 24px;  /* внешний отступ сверху */
+  display: grid;  /* сетка (grid) */
+  gap: 8px;  /* промежуток между элементами */
+}
+
+.ticks li::before {  /* список с тире */
+  content: "— ";  /* содержимое псевдоэлемента */
+}
+
+.post img {  /* статья журнала */
+  width: 100%;  /* ширина */
+  aspect-ratio: 4 / 3;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+  margin-bottom: 18px;  /* внешний отступ снизу */
+}
+
+.post__title {  /* заголовок статьи */
+  font-size: 22px;  /* размер шрифта */
+  margin-bottom: 10px;  /* внешний отступ снизу */
+}
+
+.post p {  /* статья журнала */
+  font-size: 15px;  /* размер шрифта */
+  line-height: 1.5;  /* высота строки */
+}
+
+.post__date {  /* дата статьи */
+  margin-top: 10px;  /* внешний отступ сверху */
+  color: var(--muted);  /* цвет текста */
+}
+
+.credits {  /* авторы сайта */
+  margin-top: 80px;  /* внешний отступ сверху */
+  color: var(--muted);  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+}
+
+.doc {  /* раздел с текстом */
+  margin-bottom: 60px;  /* внешний отступ снизу */
+  scroll-margin-top: 110px;  /* отступ при переходе по якорю */
+}
+
+.doc p {  /* раздел с текстом */
+  font-size: 17px;  /* размер шрифта */
+  line-height: 1.6;  /* высота строки */
+}
+
+.doc p + p {  /* раздел с текстом */
+  margin-top: 14px;  /* внешний отступ сверху */
+}
+
+details {  /* раскрывающиеся блоки */
+  border-top: 1px solid #d0d0d0;  /* верхняя рамка */
+  padding: 16px 0;  /* внутренние отступы */
+}
+
+details:last-child {  /* раскрывающиеся блоки — отдельный элемент */
+  border-bottom: 1px solid #d0d0d0;  /* нижняя рамка */
+}
+
+summary {  /* заголовок раскрывающегося блока */
+  cursor: pointer;  /* вид курсора */
+  font-size: 18px;  /* размер шрифта */
+}
+
+details p {  /* раскрывающиеся блоки */
+  margin-top: 12px;  /* внешний отступ сверху */
+}
+
+.contact {  /* контакты: магазин + форма */
+  display: grid;  /* сетка (grid) */
+  grid-template-columns: 1fr 1.3fr;  /* колонки сетки */
+  gap: 80px;  /* промежуток между элементами */
+}
+
+.contact__store p {  /* адрес магазина */
+  font-size: 17px;  /* размер шрифта */
+  line-height: 1.6;  /* высота строки */
+  margin-bottom: 18px;  /* внешний отступ снизу */
+}
+
+.contact__store a {  /* адрес магазина */
+  text-decoration: underline;  /* подчёркивание */
+}
+
+.contact__store img {  /* адрес магазина */
+  margin-top: 20px;  /* внешний отступ сверху */
+  width: 100%;  /* ширина */
+  max-width: 380px;  /* максимальная ширина */
+  aspect-ratio: 4 / 5;  /* пропорции блока */
+  object-fit: cover;  /* картинка заполняет блок без искажений */
+}
+
+#store,
+#ethical,
+#journal {  /* элементы #store, #ethical, #journal */
+  scroll-margin-top: 110px;  /* отступ при переходе по якорю */
+}
+/* всплывающее сообщение */
+.toast {  /* всплывающее уведомление */
+  position: fixed;  /* способ позиционирования */
+  left: 50%;  /* отступ слева */
+  bottom: 30px;  /* отступ снизу */
+  z-index: 50;  /* слой поверх других */
+  transform: translate(-50%, 20px);  /* трансформация */
+  opacity: 0;  /* прозрачность */
+  visibility: hidden;  /* видимость */
+  padding: 14px 24px;  /* внутренние отступы */
+  background: var(--text);  /* фон */
+  color: var(--white);  /* цвет текста */
+  font-size: 14px;  /* размер шрифта */
+  transition: transform .3s, opacity .3s, visibility .3s;  /* плавная анимация */
+}
+
+.toast.is-visible {  /* видимое состояние */
+  transform: translate(-50%, 0);  /* трансформация */
+  opacity: 1;  /* прозрачность */
+  visibility: visible;  /* видимость */
+}
+
+/* =========================================================
+   Адаптив: до 1440px всё как в макете, ниже — перестройка
+   ========================================================= */
+@media (max-width: 1280px) {  /* медиазапрос: (max-width: 1280px) */
+
+  :root {  /* переменные: цвета, отступ, шрифт */
+    --pad: 40px;  /* переменная --pad */
+  }
+
+  .header__collections {  /* ссылка на коллекции */
+    left: 220px;  /* отступ слева */
+  }
+
+  .header__about {  /* ссылка «О нас» */
+    left: calc(50% + 120px);  /* отступ слева */
+  }
+
+  .intro__title {  /* главный заголовок страницы */
+    max-width: 760px;  /* максимальная ширина */
+    font-size: 54px;  /* размер шрифта */
+    line-height: 58px;  /* высота строки */
+  }
+
+  .card__img {  /* фото товара (ссылка) */
+    max-height: 460px;  /* максимальная высота */
+  }
+
+  .split__title,
+  .split__title--fair {  /* заголовок блока (вариант fair) */
+    font-size: 38px;  /* размер шрифта */
+    line-height: 48px;  /* высота строки */
+  }
+
+  .values__title {  /* заголовок секции ценностей */
+    font-size: 38px;  /* размер шрифта */
+    line-height: 52px;  /* высота строки */
+  }
+
+  .value__icon {  /* иконка ценности */
+    margin-left: 0;  /* внешний отступ слева */
+  }
+
+  .footer__inner {  /* сетка подвала */
+    grid-template-columns: repeat(5, 1fr);  /* колонки сетки */
+  }
+
+  .footer__list--two {  /* список ссылок подвала (вариант two) */
+    grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  }
+}
+
+@media (max-width: 1024px) {  /* медиазапрос: (max-width: 1024px) */
+
+  .header__inner {  /* внутренний контейнер шапки */
+    display: grid;  /* сетка (grid) */
+    grid-template-columns: 40px 1fr 40px;  /* колонки сетки */
+    align-items: center;  /* выравнивание по поперечной оси */
+    height: auto;  /* высота */
+    min-height: 64px;  /* минимальная высота */
+    padding: 0 20px;  /* внутренние отступы */
+  }
+
+  .header__burger {  /* кнопка-бургер (видна на телефоне) */
+    display: flex;  /* flex-контейнер */
+    grid-row: 1;  /* строка сетки */
+    grid-column: 1;  /* колонки, которые занимает элемент */
+  }
+
+  .logo,
+  .header__cart,
+  .header__shop,
+  .header__link,
+  .header__lang {  /* переключатель языка в шапке */
+    position: static;  /* способ позиционирования */
+  }
+
+  .logo {  /* логотип MYEL — ссылка на главную */
+    grid-row: 1;  /* строка сетки */
+    grid-column: 2;  /* колонки, которые занимает элемент */
+    justify-self: center;  /* выравнивание в ячейке */
+  }
+
+  .logo__svg {  /* векторный логотип из макета */
+    width: 105px;  /* ширина */
+    height: 29px;  /* высота */
+  }
+
+  .header__cart {  /* счётчик товаров в корзине */
+    grid-row: 1;  /* строка сетки */
+    grid-column: 3;  /* колонки, которые занимает элемент */
+    justify-self: end;  /* выравнивание в ячейке */
+  }
+
+  .header__nav {  /* группы ссылок шапки */
+    display: none;  /* скрыть элемент */
+    grid-column: 1 / -1;  /* колонки, которые занимает элемент */
+    flex-direction: column;  /* направление flex */
+    align-items: flex-start;  /* выравнивание по поперечной оси */
+    gap: 18px;  /* промежуток между элементами */
+    padding: 8px 0 18px;  /* внутренние отступы */
+  }
+
+  .header__nav--left {  /* левое меню шапки */
+    grid-row: 2;  /* строка сетки */
+    padding-bottom: 0;  /* внутренний отступ снизу */
+  }
+
+  .header__nav--right {  /* правое меню шапки */
+    grid-row: 3;  /* строка сетки */
+  }
+
+  .header.is-open .header__nav {  /* группы ссылок шапки */
+    display: flex;  /* flex-контейнер */
+  }
+
+  .dropdown__menu {  /* список выпадающего меню */
+    position: static;  /* способ позиционирования */
+    box-shadow: none;  /* тень */
+    padding: 8px 0 0 14px;  /* внутренние отступы */
+    background: transparent;  /* фон */
+  }
+
+  .hero__label {  /* подпись на фото */
+    left: 16px;  /* отступ слева */
+    bottom: 16px;  /* отступ снизу */
+    font-size: 12px;  /* размер шрифта */
+  }
+
+  .hero__all {  /* ссылка «Shop all» на каталог */
+    right: 30px;  /* отступ справа */
+    bottom: 30px;  /* отступ снизу */
+    font-size: 14px;  /* размер шрифта */
+  }
+
+  .intro {  /* блок с описанием бренда */
+    padding-top: 80px;  /* внутренний отступ сверху */
+  }
+
+  .intro__title {  /* главный заголовок страницы */
+    font-size: 40px;  /* размер шрифта */
+    line-height: 46px;  /* высота строки */
+  }
+
+  .intro__link {  /* ссылка в каталог */
+    position: static;  /* способ позиционирования */
+    display: inline-block;  /* тип отображения */
+    margin-top: 24px;  /* внешний отступ сверху */
+  }
+
+  .arrivals {  /* секция «Новинки» с каруселью */
+    padding-top: 90px;  /* внутренний отступ сверху */
+  }
+
+  .arrivals .arrows {  /* стрелки карусели */
+    top: 90px;  /* отступ сверху */
+  }
+
+  .carousel {  /* лента карусели (прокручивается) */
+    grid-auto-columns: calc((100% - 24px) / 2);  /* ширина автоколонок */
+  }
+
+  .card {  /* карточка товара */
+    height: 520px;  /* высота */
+  }
+
+  .card__price,
+  .card__more {  /* ссылка «Shop now» */
+    top: auto;  /* отступ сверху */
+    bottom: 10px;  /* отступ снизу */
+  }
+
+  .split__title,
+  .split__title--fair {  /* заголовок блока (вариант fair) */
+    left: 30px;  /* отступ слева */
+    top: 30px;  /* отступ сверху */
+    font-size: 30px;  /* размер шрифта */
+    line-height: 38px;  /* высота строки */
+  }
+
+  .split__link,
+  .split__tag {  /* подпись на фото */
+    left: 30px;  /* отступ слева */
+  }
+
+  .carousel--cats {  /* лента карусели (прокручивается) (вариант cats) */
+    height: auto;  /* высота */
+  }
+
+  .category--2 {  /* карточка категории (вариант 2) */
+    left: 0;  /* отступ слева */
+  }
+
+  .category__label,
+  .category--3 .category__label {  /* название категории на фото */
+    top: auto;  /* отступ сверху */
+    bottom: 10px;  /* отступ снизу */
+  }
+
+  .values__title {  /* заголовок секции ценностей */
+    font-size: 32px;  /* размер шрифта */
+    line-height: 44px;  /* высота строки */
+  }
+
+  .value__icon {  /* иконка ценности */
+    width: 180px;  /* ширина */
+  }
+
+  .value__num {  /* номер пункта */
+    margin-top: 30px;  /* внешний отступ сверху */
+  }
+
+  .value__text,
+  .value--2 .value__text {  /* текст пункта */
+    margin-top: 24px;  /* внешний отступ сверху */
+    font-size: 18px;  /* размер шрифта */
+    line-height: 26px;  /* высота строки */
+  }
+
+  .newsletter__title {  /* заголовок подписки */
+    margin-top: 120px;  /* внешний отступ сверху */
+  }
+
+  .footer__inner {  /* сетка подвала */
+    grid-template-columns: repeat(3, 1fr);  /* колонки сетки */
+    grid-template-rows: auto;  /* строки сетки */
+    row-gap: 40px;  /* промежуток между строками */
+  }
+
+  .footer__col--shop {  /* колонка подвала (вариант shop) */
+    grid-column: 1 / 4;  /* колонки, которые занимает элемент */
+  }
+
+  .footer__copy {  /* копирайт */
+    grid-column: 1 / 3;  /* колонки, которые занимает элемент */
+  }
+
+  .grid,
+  .grid--4,
+  .collections {  /* сетка коллекций */
+    grid-template-columns: repeat(2, 1fr);  /* колонки сетки */
+  }
+
+  .pdp,
+  .about,
+  .contact {  /* контакты: магазин + форма */
+    grid-template-columns: 1fr;  /* колонки сетки */
+    gap: 40px;  /* промежуток между элементами */
+  }
+
+  .about--reverse img {  /* блок «о нас»: фото + текст (вариант reverse) */
+    order: 0;  /* порядок элемента */
+  }
+}
+
+@media (max-width: 680px) {  /* медиазапрос: (max-width: 680px) */
+
+  :root {  /* переменные: цвета, отступ, шрифт */
+    --pad: 16px;  /* переменная --pad */
+  }
+
+  .topbar {  /* полоса с бесплатной доставкой */
+    height: auto;  /* высота */
+    padding: 8px 16px;  /* внутренние отступы */
+    font-size: 12px;  /* размер шрифта */
+  }
+
+  .hero {  /* первый экран из трёх фото */
+    grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  }
+
+  .hero__item:first-child {  /* фото-ссылка первого экрана — отдельный элемент */
+    grid-column: 1 / 3;  /* колонки, которые занимает элемент */
+  }
+
+  .hero__item:first-child img {  /* фото-ссылка первого экрана — отдельный элемент */
+    aspect-ratio: 4 / 3;  /* пропорции блока */
+  }
+
+  .hero__all {  /* ссылка «Shop all» на каталог */
+    right: 16px;  /* отступ справа */
+    bottom: 44px;  /* отступ снизу */
+    color: var(--white);  /* цвет текста */
+  }
+
+  .intro {  /* блок с описанием бренда */
+    padding-top: 56px;  /* внутренний отступ сверху */
+  }
+
+  .intro__title {  /* главный заголовок страницы */
+    font-size: 30px;  /* размер шрифта */
+    line-height: 36px;  /* высота строки */
+  }
+
+  .intro__sub {  /* подзаголовок */
+    margin-top: 20px;  /* внешний отступ сверху */
+    font-size: 16px;  /* размер шрифта */
+  }
+
+  .arrivals {  /* секция «Новинки» с каруселью */
+    padding: 60px 0 30px;  /* внутренние отступы */
+  }
+
+  .arrivals .arrows {  /* стрелки карусели */
+    top: 66px;  /* отступ сверху */
+  }
+
+  .section-title {  /* заголовок секции */
+    font-size: 18px;  /* размер шрифта */
+  }
+
+  .carousel {  /* лента карусели (прокручивается) */
+    grid-auto-columns: 82%;  /* ширина автоколонок */
+    gap: 12px;  /* промежуток между элементами */
+  }
+
+  .card {  /* карточка товара */
+    height: 470px;  /* высота */
+  }
+
+  .split {  /* блок из двух половин 720×936 */
+    grid-template-columns: 1fr;  /* колонки сетки */
+    margin-top: 40px;  /* внешний отступ сверху */
+  }
+
+  .split__title,
+  .split__title--fair {  /* заголовок блока (вариант fair) */
+    left: 16px;  /* отступ слева */
+    top: 20px;  /* отступ сверху */
+    font-size: 26px;  /* размер шрифта */
+    line-height: 32px;  /* высота строки */
+  }
+
+  .split__link,
+  .split__tag {  /* подпись на фото */
+    left: 16px;  /* отступ слева */
+  }
+
+  .categories .arrows {  /* стрелки карусели */
+    top: 46px;  /* отступ сверху */
+  }
+
+  .category__label {  /* название категории на фото */
+    font-size: 24px;  /* размер шрифта */
+  }
+
+  .values {  /* секция ценностей бренда */
+    margin-top: 50px;  /* внешний отступ сверху */
+  }
+
+  .values__title {  /* заголовок секции ценностей */
+    font-size: 24px;  /* размер шрифта */
+    line-height: 32px;  /* высота строки */
+  }
+
+  .values__list {  /* нумерованный список ценностей */
+    grid-template-columns: 1fr;  /* колонки сетки */
+    gap: 40px;  /* промежуток между элементами */
+    margin-top: 40px;  /* внешний отступ сверху */
+  }
+
+  .value__icon {  /* иконка ценности */
+    width: 150px;  /* ширина */
+  }
+
+  .value__num {  /* номер пункта */
+    margin-top: 16px;  /* внешний отступ сверху */
+    font-size: 24px;  /* размер шрифта */
+  }
+
+  .value__text,
+  .value--2 .value__text {  /* текст пункта */
+    margin-top: 10px;  /* внешний отступ сверху */
+  }
+
+  .split--fair {  /* блок из двух половин 720×936 (вариант fair) */
+    margin-top: 40px;  /* внешний отступ сверху */
+  }
+
+  .newsletter {  /* блок подписки на рассылку */
+    height: auto;  /* высота */
+    margin-top: 50px;  /* внешний отступ сверху */
+    padding: 30px var(--pad);  /* внутренние отступы */
+  }
+
+  .newsletter__perks {  /* три преимущества магазина */
+    grid-template-columns: 1fr;  /* колонки сетки */
+    gap: 4px;  /* промежуток между элементами */
+    font-size: 14px;  /* размер шрифта */
+  }
+
+  .newsletter__perks li:nth-child(n) {  /* три преимущества магазина — отдельный элемент */
+    text-align: left;  /* выравнивание текста */
+  }
+
+  .newsletter__title {  /* заголовок подписки */
+    margin-top: 50px;  /* внешний отступ сверху */
+    font-size: 32px;  /* размер шрифта */
+    line-height: 40px;  /* высота строки */
+  }
+
+  .newsletter__text {  /* текст подписки */
+    margin-top: 16px;  /* внешний отступ сверху */
+    font-size: 15px;  /* размер шрифта */
+  }
+
+  .footer {  /* подвал сайта */
+    padding-top: 50px;  /* внутренний отступ сверху */
+  }
+
+  .footer__inner {  /* сетка подвала */
+    grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  }
+
+  .footer__col--shop,
+  .footer__copy {  /* копирайт */
+    grid-column: 1 / 3;  /* колонки, которые занимает элемент */
+  }
+
+  .footer__list--two {  /* список ссылок подвала (вариант two) */
+    grid-template-columns: 1fr 1fr;  /* колонки сетки */
+  }
+
+  .footer__lang {  /* переключатель языка в подвале */
+    margin-top: 0;  /* внешний отступ сверху */
+  }
+
+  .footer__credits {  /* ссылка «Web Credits» */
+    grid-column: 1 / 3;  /* колонки, которые занимает элемент */
+    justify-self: start;  /* выравнивание в ячейке */
+    margin: 0 0 30px;  /* внешние отступы */
+  }
+
+  .page {  /* основной блок внутренней страницы */
+    padding-top: 24px;  /* внутренний отступ сверху */
+  }
+
+  .page__title {  /* заголовок страницы */
+    margin-bottom: 24px;  /* внешний отступ снизу */
+    font-size: 34px;  /* размер шрифта */
+  }
+
+  .grid,
+  .grid--3,
+  .grid--4,
+  .collections,
+  .form__row {  /* строка формы из двух полей */
+    grid-template-columns: 1fr;  /* колонки сетки */
+  }
+
+  .shop-bar__tools {  /* поиск и сортировка */
+    width: 100%;  /* ширина */
+  }
+
+  .shop-bar__tools .input {  /* поле ввода */
+    flex: 1;  /* гибкая ширина */
+  }
+
+  .cart-table thead {  /* таблица корзины */
+    display: none;  /* скрыть элемент */
+  }
+
+  .cart-table tr {  /* таблица корзины */
+    display: grid;  /* сетка (grid) */
+    grid-template-columns: 1fr auto;  /* колонки сетки */
+    gap: 8px;  /* промежуток между элементами */
+    padding: 14px 0;  /* внутренние отступы */
+    border-bottom: 1px solid #d0d0d0;  /* нижняя рамка */
+  }
+
+  .cart-table td {  /* таблица корзины */
+    border: 0;  /* рамка */
+    padding: 0;  /* внутренние отступы */
+  }
+
+  .cart-table td:first-child {  /* таблица корзины — отдельный элемент */
+    grid-column: 1 / 3;  /* колонки, которые занимает элемент */
+  }
+
+  .pdp__title {  /* название товара */
+    font-size: 30px;  /* размер шрифта */
+  }
+}
